@@ -1,5 +1,5 @@
 Topic,Phase,Module,Status,FirstDone,ReviewStage,NextReview,Confidence,Notes
-Setup & toolchain,A,0,learning,,0,2026-05-31,,"start here"
+Setup & toolchain,A,0,learning,2026-05-31,1,2026-06-07,2,Once read
 Types & basic syntax,A,1,todo,,0,,,
 OOP the Java way,A,2,todo,,0,,,
 Inheritance & interfaces,A,3,todo,,0,,,

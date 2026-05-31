@@ -57,8 +57,23 @@ java_practice/
 ├── cheatsheets/         <- C++ -> Java quick references (your revision anchors)
 ├── core-java/           <- plain runnable files for fast syntax drills (10 topic folders)
 ├── dsa/                 <- Maven module: data structures + algorithms + problems, all JUnit-tested
-└── tools/run.sh         <- run a core-java file on Java 21 without changing your default
+└── tools/
+    ├── run.sh           <- run a core-java file on Java 21 without changing your default
+    └── progress-ui/     <- local web UI for tracking progress (replaces editing CSV by hand)
+        ├── server.py    <- Python HTTP server (no external deps); run with `python3 server.py`
+        └── index.html   <- single-page app; opens at http://localhost:8765
 ```
+
+### Progress UI
+
+A local web UI that reads/writes `ROADMAP.md` and `progress-tracker.csv` so you never touch those files directly:
+
+```bash
+python3 tools/progress-ui/server.py
+# then open http://localhost:8765
+```
+
+Features: tick ROADMAP checklist items, update status/stage/notes per topic, see what's due for review today, and quickly log "recalled cleanly" or "struggled" after a review session.
 
 Each folder has its own `README.md` with a **topic checklist** and one **worked example** to
 copy the pattern from. You grow the rest as you learn.

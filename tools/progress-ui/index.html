@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Java Practice — Progress</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #f1f5f9;
+  --card: #ffffff;
+  --border: #e2e8f0;
+  --text: #0f172a;
+  --muted: #64748b;
+  --blue: #3b82f6;
+  --blue-light: #dbeafe;
+  --green: #22c55e;
+  --green-light: #dcfce7;
+  --amber: #f59e0b;
+  --amber-light: #fef3c7;
+  --red: #ef4444;
+  --red-light: #fee2e2;
+  --gray-light: #f1f5f9;
+  --radius: 10px;
+  --shadow: 0 1px 3px rgba(0,0,0,.07), 0 1px 2px rgba(0,0,0,.04);
+  --shadow-md: 0 4px 12px rgba(0,0,0,.10);
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 14px;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  line-height: 1.5;
+}
+
+/* ── Header ── */
+header {
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+  padding: 0 1.5rem;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  box-shadow: var(--shadow);
+}
+header h1 { font-size: 1rem; font-weight: 700; letter-spacing: -.01em; }
+header .spacer { flex: 1; }
+
+/* ── Badges ── */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: .72rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.b-gray   { background: var(--gray-light); color: var(--muted); }
+.b-blue   { background: var(--blue-light); color: #1d4ed8; }
+.b-green  { background: var(--green-light); color: #15803d; }
+.b-amber  { background: var(--amber-light); color: #92400e; }
+.b-red    { background: var(--red-light); color: #b91c1c; }
+
+/* ── Main layout ── */
+main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.section-label {
+  font-size: .72rem;
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: .07em;
+  margin-bottom: .75rem;
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+}
+
+/* ── Due Today ── */
+#due-section {
+  background: #fffbeb;
+  border: 1px solid #fcd34d;
+  border-radius: var(--radius);
+  padding: 1rem 1.25rem;
+}
+.due-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: .5rem 0;
+  border-bottom: 1px solid #fde68a;
+  gap: 1rem;
+}
+.due-row:last-child { border-bottom: none; padding-bottom: 0; }
+.due-row .info .name { font-weight: 600; font-size: .88rem; }
+.due-row .info .meta { font-size: .75rem; color: var(--muted); margin-top: 1px; }
+.due-row .btns { display: flex; gap: .4rem; flex-shrink: 0; }
+
+/* ── Module grid ── */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  gap: .9rem;
+}
+
+/* ── Card ── */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  transition: box-shadow .15s;
+}
+.card:hover { box-shadow: var(--shadow-md); }
+
+.card-top {
+  padding: .85rem 1rem .6rem;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: .5rem;
+  cursor: pointer;
+  user-select: none;
+}
+.card-title { flex: 1; }
+.card-title .mod-label {
+  font-size: .68rem;
+  font-weight: 600;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  display: block;
+  margin-bottom: 2px;
+}
+.card-title .mod-name { font-size: .92rem; font-weight: 700; line-height: 1.3; }
+
+.prog-wrap { padding: 0 1rem .7rem; }
+.prog-track {
+  height: 5px;
+  background: var(--border);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.prog-fill {
+  height: 100%;
+  background: var(--blue);
+  border-radius: 999px;
+  transition: width .3s;
+}
+.prog-fill.full { background: var(--green); }
+.prog-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 3px;
+  font-size: .7rem;
+  color: var(--muted);
+}
+
+.card-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: .45rem 1rem;
+  border-top: 1px solid var(--border);
+  background: #f8fafc;
+  font-size: .76rem;
+  color: var(--muted);
+  cursor: pointer;
+  user-select: none;
+}
+.toggle-arrow { transition: transform .2s; font-size: .65rem; }
+.toggle-arrow.open { transform: rotate(180deg); }
+
+/* ── Card body (expanded) ── */
+.card-body { display: none; border-top: 1px solid var(--border); }
+.card-body.open { display: block; }
+
+/* ── Checklist ── */
+.checklist { list-style: none; padding: .75rem 1rem .5rem; }
+.checklist li {
+  display: flex;
+  align-items: flex-start;
+  gap: .5rem;
+  padding: .22rem 0;
+  font-size: .82rem;
+  line-height: 1.45;
+}
+.checklist input[type=checkbox] {
+  flex-shrink: 0;
+  margin-top: 2px;
+  accent-color: var(--blue);
+  cursor: pointer;
+  width: 14px; height: 14px;
+}
+.checklist label { cursor: pointer; }
+.checklist li.done label { color: var(--muted); text-decoration: line-through; }
+
+/* ── Edit form ── */
+.edit-form {
+  border-top: 1px solid var(--border);
+  padding: .75rem 1rem 1rem;
+  background: #fafbfc;
+}
+.edit-form-title {
+  font-size: .68rem;
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: .07em;
+  margin-bottom: .6rem;
+}
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .45rem .6rem; }
+.form-group { display: flex; flex-direction: column; gap: 3px; }
+.form-group.full { grid-column: 1 / -1; }
+.form-group label {
+  font-size: .67rem;
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: .05em;
+}
+.form-group input,
+.form-group select,
+.form-group textarea {
+  padding: .32rem .5rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: .8rem;
+  font-family: inherit;
+  color: var(--text);
+  background: var(--card);
+  outline: none;
+  transition: border-color .15s;
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus { border-color: var(--blue); }
+.form-group textarea { resize: vertical; min-height: 52px; }
+.form-btns { display: flex; gap: .4rem; margin-top: .65rem; flex-wrap: wrap; }
+
+/* ── DSA table ── */
+.dsa-table { width: 100%; border-collapse: collapse; font-size: .82rem; }
+.dsa-table thead tr { background: #f8fafc; }
+.dsa-table th {
+  text-align: left;
+  padding: .45rem .75rem;
+  font-size: .68rem;
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  border-bottom: 1px solid var(--border);
+}
+.dsa-table td {
+  padding: .45rem .75rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+.dsa-table tr:last-child td { border-bottom: none; }
+.dsa-table tr:hover td { background: #f8fafc; }
+.dsa-edit-row td { padding: 0; background: #fafbfc; }
+.dsa-edit-row td > div { padding: .75rem .75rem .75rem; }
+
+/* ── Buttons ── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: .3rem .75rem;
+  border-radius: 6px;
+  font-size: .78rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  font-family: inherit;
+  transition: filter .15s;
+}
+.btn:hover { filter: brightness(.92); }
+.btn:active { filter: brightness(.85); }
+.btn-primary { background: var(--blue); color: #fff; }
+.btn-success { background: var(--green); color: #fff; }
+.btn-ghost { background: transparent; color: var(--muted); border: 1px solid var(--border); background: var(--card); }
+.btn-sm { padding: .2rem .55rem; font-size: .73rem; }
+
+/* ── Toast ── */
+#toast {
+  position: fixed;
+  bottom: 1.25rem;
+  right: 1.25rem;
+  background: #1e293b;
+  color: #fff;
+  padding: .55rem 1rem;
+  border-radius: 8px;
+  font-size: .82rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s;
+  z-index: 999;
+}
+#toast.show { opacity: 1; }
+
+.hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>☕ Java Practice</h1>
+  <span class="spacer"></span>
+  <span id="stat-done" class="badge b-green hidden"></span>
+  <span id="stat-learning" class="badge b-blue hidden"></span>
+  <span id="stat-due" class="badge b-amber hidden"></span>
+</header>
+
+<main>
+  <!-- Due today -->
+  <div id="due-section" class="hidden">
+    <div class="section-label">🔔 Due for Review</div>
+    <div id="due-list"></div>
+  </div>
+
+  <!-- Core Java modules 0–10 -->
+  <div id="core-section">
+    <div class="section-label">Phase A — Core Java Modules</div>
+    <div id="core-grid" class="grid"></div>
+  </div>
+
+  <!-- DSA track -->
+  <div id="dsa-section">
+    <div class="section-label">Phase A — DSA Track</div>
+    <div class="card">
+      <div style="padding:.75rem 1rem .5rem">
+        <div class="section-label" style="margin-bottom:.5rem">Roadmap milestones</div>
+        <ul id="dsa-checklist" class="checklist" style="padding:0"></ul>
+      </div>
+      <div style="border-top:1px solid var(--border); padding:.75rem 1rem .5rem">
+        <div class="section-label" style="margin-bottom:.5rem">Individual topics</div>
+        <table class="dsa-table" id="dsa-table">
+          <thead>
+            <tr>
+              <th>Topic</th><th>Status</th><th>Stage</th><th>Next Review</th><th></th>
+            </tr>
+          </thead>
+          <tbody id="dsa-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</main>
+
+<div id="toast"></div>
+
+<script>
+let state = { modules: [], tracker: [] };
+const STAGE_DAYS = [0, 1, 3, 7, 14, 30, 60];
+
+async function load() {
+  const r = await fetch('/api/data');
+  state = await r.json();
+  render();
+}
+
+function today() { return new Date().toISOString().slice(0, 10); }
+
+function addDays(dateStr, n) {
+  const d = new Date(dateStr + 'T00:00:00');
+  d.setDate(d.getDate() + n);
+  return d.toISOString().slice(0, 10);
+}
+
+function esc(s) {
+  return String(s ?? '')
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function statusBadge(s) {
+  const map = { todo: 'b-gray', learning: 'b-blue', done: 'b-green' };
+  return `<span class="badge ${map[s] || 'b-gray'}">${esc(s || 'todo')}</span>`;
+}
+
+function reviewBadge(nextReview, todayStr) {
+  if (!nextReview) return '';
+  if (nextReview < todayStr) return `<span class="badge b-red">Overdue</span>`;
+  if (nextReview === todayStr) return `<span class="badge b-amber">Today</span>`;
+  return `<span class="badge b-gray">${nextReview}</span>`;
+}
+
+function trackerByTopic() {
+  const m = {};
+  state.tracker.forEach(r => m[r.Topic] = r);
+  return m;
+}
+
+function trackerByModule() {
+  const m = {};
+  state.tracker.forEach(r => {
+    if (!m[r.Module]) m[r.Module] = [];
+    m[r.Module].push(r);
+  });
+  return m;
+}
+
+// ── Render ──────────────────────────────────────────────────────────────────
+
+function render() {
+  const todayStr = today();
+  const tm = trackerByTopic();
+  const mm = trackerByModule();
+
+  // Header stats
+  const done = state.tracker.filter(r => r.Status === 'done').length;
+  const learning = state.tracker.filter(r => r.Status === 'learning').length;
+  const due = state.tracker.filter(r => r.NextReview && r.NextReview <= todayStr && r.Status !== 'todo');
+
+  setEl('stat-done', `${done} done`, done > 0 ? null : 'hidden');
+  setEl('stat-learning', `${learning} learning`, learning > 0 ? null : 'hidden');
+  setEl('stat-due', `${due.length} due`, due.length > 0 ? null : 'hidden');
+
+  // Due section
+  renderDueSection(due, todayStr);
+
+  // Core modules (0–10)
+  const coreModules = state.modules.filter(m => m.module_key !== null && m.module_key !== 'DSA');
+  document.getElementById('core-grid').innerHTML = coreModules.map(mod => {
+    const row = (mm[mod.module_key] || [])[0] || null;
+    return renderModuleCard(mod, row, todayStr);
+  }).join('');
+
+  // DSA section
+  renderDsaSection(mm['DSA'] || [], todayStr);
+}
+
+function setEl(id, text, removeCls) {
+  const el = document.getElementById(id);
+  el.textContent = text;
+  if (removeCls === 'hidden') el.classList.add('hidden');
+  else el.classList.remove('hidden');
+}
+
+function renderDueSection(due, todayStr) {
+  const sec = document.getElementById('due-section');
+  if (due.length === 0) { sec.classList.add('hidden'); return; }
+  sec.classList.remove('hidden');
+  document.getElementById('due-list').innerHTML = due.map(r => `
+    <div class="due-row">
+      <div class="info">
+        <div class="name">${esc(r.Topic)}</div>
+        <div class="meta">Stage ${r.ReviewStage || 0} · Due ${r.NextReview} · Confidence ${r.Confidence || '?'}/5</div>
+      </div>
+      <div class="btns">
+        <button class="btn btn-success btn-sm" onclick="quickReview('${esc(r.Topic)}', true)">✓ Recalled</button>
+        <button class="btn btn-ghost btn-sm" onclick="quickReview('${esc(r.Topic)}', false)">✗ Struggled</button>
+      </div>
+    </div>`).join('');
+}
+
+function renderModuleCard(mod, row, todayStr) {
+  const total = mod.items.length;
+  const checked = mod.items.filter(i => i.checked).length;
+  const pct = total ? Math.round(checked / total * 100) : 0;
+  const status = row?.Status || 'todo';
+  const nextReview = row?.NextReview || '';
+  const key = mod.module_key;
+
+  const cleanTitle = mod.header
+    .replace(/^Module \d+ — /, '').replace(/🟦.*$/,'').replace(/🟥.*$/,'')
+    .replace(/`[^`]+`/g,'').trim();
+
+  return `
+  <div class="card" id="card-${key}">
+    <div class="card-top" onclick="toggleCard('${key}')">
+      <div class="card-title">
+        <span class="mod-label">Module ${key}</span>
+        <span class="mod-name">${esc(cleanTitle)}</span>
+      </div>
+      ${statusBadge(status)}
+    </div>
+    <div class="prog-wrap">
+      <div class="prog-track">
+        <div class="prog-fill ${pct===100?'full':''}" id="pf-${key}" style="width:${pct}%"></div>
+      </div>
+      <div class="prog-meta">
+        <span id="pl-${key}">${checked}/${total} items</span>
+        ${reviewBadge(nextReview, todayStr)}
+      </div>
+    </div>
+    <div class="card-toggle" onclick="toggleCard('${key}')">
+      <span>Checklist &amp; edit tracking</span>
+      <span class="toggle-arrow" id="arr-${key}">▼</span>
+    </div>
+    <div class="card-body" id="body-${key}">
+      <ul class="checklist">
+        ${mod.items.map(item => `
+          <li class="${item.checked ? 'done' : ''}" id="li-${item.line_idx}">
+            <input type="checkbox" id="cb-${item.line_idx}" ${item.checked ? 'checked' : ''}
+              onchange="toggleItem(${item.line_idx}, '${key}', this)">
+            <label for="cb-${item.line_idx}">${esc(item.text)}</label>
+          </li>`).join('')}
+      </ul>
+      ${row ? editForm(row, key, 'saveModuleRow') : '<div style="padding:.5rem 1rem .75rem;color:var(--muted);font-size:.8rem">No tracking row found.</div>'}
+    </div>
+  </div>`;
+}
+
+function editForm(row, key, saveFn) {
+  return `
+  <div class="edit-form">
+    <div class="edit-form-title">Edit Tracking</div>
+    <div class="form-grid">
+      <div class="form-group">
+        <label>Status</label>
+        <select id="f-status-${key}">
+          <option value="todo" ${row.Status==='todo'?'selected':''}>todo</option>
+          <option value="learning" ${row.Status==='learning'?'selected':''}>learning</option>
+          <option value="done" ${row.Status==='done'?'selected':''}>done</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>First Done</label>
+        <input type="date" id="f-fd-${key}" value="${esc(row.FirstDone || '')}">
+      </div>
+      <div class="form-group">
+        <label>Review Stage (0–6)</label>
+        <input type="number" id="f-rs-${key}" min="0" max="6" value="${esc(row.ReviewStage || '0')}">
+      </div>
+      <div class="form-group">
+        <label>Next Review</label>
+        <input type="date" id="f-nr-${key}" value="${esc(row.NextReview || '')}">
+      </div>
+      <div class="form-group">
+        <label>Confidence (1–5)</label>
+        <input type="number" id="f-cf-${key}" min="1" max="5" value="${esc(row.Confidence || '')}">
+      </div>
+      <div class="form-group full">
+        <label>Notes</label>
+        <textarea id="f-nt-${key}">${esc(row.Notes || '')}</textarea>
+      </div>
+    </div>
+    <div class="form-btns">
+      <button class="btn btn-primary" onclick="${saveFn}('${key}', '${esc(row.Topic)}')">Save</button>
+      <button class="btn btn-success" onclick="markDone('${key}', '${esc(row.Topic)}', '${saveFn}')">✓ Mark Done</button>
+    </div>
+  </div>`;
+}
+
+function renderDsaSection(dsaRows, todayStr) {
+  // DSA ROADMAP checkboxes (3 high-level items)
+  const dsaMod = state.modules.find(m => m.module_key === 'DSA');
+  if (dsaMod) {
+    document.getElementById('dsa-checklist').innerHTML = dsaMod.items.map(item => `
+      <li class="${item.checked ? 'done' : ''}" id="li-${item.line_idx}">
+        <input type="checkbox" id="cb-${item.line_idx}" ${item.checked ? 'checked' : ''}
+          onchange="toggleItem(${item.line_idx}, null, this)">
+        <label for="cb-${item.line_idx}">${esc(item.text)}</label>
+      </li>`).join('');
+  }
+
+  // DSA CSV rows table
+  document.getElementById('dsa-tbody').innerHTML = dsaRows.map(row => {
+    const shortTopic = row.Topic.replace(/^DSA: /, '');
+    const rowKey = 'dsa-' + shortTopic.replace(/[^a-zA-Z0-9]/g, '-');
+    return `
+    <tr id="row-${rowKey}">
+      <td style="font-weight:600">${esc(shortTopic)}</td>
+      <td>${statusBadge(row.Status)}</td>
+      <td style="color:var(--muted)">${esc(row.ReviewStage || '0')}</td>
+      <td>${reviewBadge(row.NextReview, todayStr)}</td>
+      <td><button class="btn btn-ghost btn-sm" onclick="toggleDsaEdit('${rowKey}', '${esc(row.Topic)}')">Edit</button></td>
+    </tr>
+    <tr class="dsa-edit-row hidden" id="edit-${rowKey}">
+      <td colspan="5"><div>${editForm(row, rowKey, 'saveDsaRow')}</div></td>
+    </tr>`;
+  }).join('');
+}
+
+// ── Interactions ─────────────────────────────────────────────────────────────
+
+function toggleCard(key) {
+  const body = document.getElementById(`body-${key}`);
+  const arr  = document.getElementById(`arr-${key}`);
+  const open = body.classList.toggle('open');
+  arr.classList.toggle('open', open);
+}
+
+function toggleDsaEdit(rowKey, _topic) {
+  const editRow = document.getElementById(`edit-${rowKey}`);
+  editRow.classList.toggle('hidden');
+}
+
+async function toggleItem(lineIdx, moduleKey, cb) {
+  try {
+    await fetch('/api/toggle', {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({line_idx: lineIdx})
+    });
+    const li = document.getElementById(`li-${lineIdx}`);
+    if (li) li.classList.toggle('done', cb.checked);
+    // update local state
+    const item = state.modules.flatMap(m => m.items).find(i => i.line_idx === lineIdx);
+    if (item) item.checked = cb.checked;
+    if (moduleKey) updateProgBar(moduleKey);
+    toast('Saved');
+  } catch {
+    cb.checked = !cb.checked;
+    toast('Error — could not save');
+  }
+}
+
+function updateProgBar(key) {
+  const mod = state.modules.find(m => m.module_key === key);
+  if (!mod) return;
+  const total = mod.items.length;
+  const checked = mod.items.filter(i => i.checked).length;
+  const pct = total ? Math.round(checked / total * 100) : 0;
+  const fill = document.getElementById(`pf-${key}`);
+  const lbl  = document.getElementById(`pl-${key}`);
+  if (fill) { fill.style.width = pct + '%'; fill.classList.toggle('full', pct === 100); }
+  if (lbl)  lbl.textContent = `${checked}/${total} items`;
+}
+
+function collectFormRow(key, topic) {
+  return {
+    Topic:       topic,
+    Status:      v(`f-status-${key}`),
+    FirstDone:   v(`f-fd-${key}`),
+    ReviewStage: v(`f-rs-${key}`),
+    NextReview:  v(`f-nr-${key}`),
+    Confidence:  v(`f-cf-${key}`),
+    Notes:       v(`f-nt-${key}`),
+  };
+}
+
+function v(id) { return document.getElementById(id)?.value ?? ''; }
+
+async function saveRow(key, topic, keepOpen, containerEl) {
+  const row = collectFormRow(key, topic);
+  await fetch('/api/save-row', {
+    method: 'POST',
+    headers: {'Content-Type':'application/json'},
+    body: JSON.stringify(row)
+  });
+  // update local state
+  const r = state.tracker.find(r => r.Topic === topic);
+  if (r) Object.assign(r, row);
+  render();
+  if (keepOpen && containerEl) {
+    const el = document.getElementById(containerEl);
+    if (el) el.classList.remove('hidden');
+  }
+  toast('Saved ✓');
+}
+
+async function saveModuleRow(key, topic) {
+  const row = collectFormRow(key, topic);
+  await fetch('/api/save-row', {
+    method: 'POST',
+    headers: {'Content-Type':'application/json'},
+    body: JSON.stringify(row)
+  });
+  const r = state.tracker.find(r => r.Topic === topic);
+  if (r) Object.assign(r, row);
+  render();
+  // keep card open
+  const body = document.getElementById(`body-${key}`);
+  const arr  = document.getElementById(`arr-${key}`);
+  if (body) { body.classList.add('open'); arr.classList.add('open'); }
+  toast('Saved ✓');
+}
+
+async function saveDsaRow(rowKey, topic) {
+  const row = collectFormRow(rowKey, topic);
+  await fetch('/api/save-row', {
+    method: 'POST',
+    headers: {'Content-Type':'application/json'},
+    body: JSON.stringify(row)
+  });
+  const r = state.tracker.find(r => r.Topic === topic);
+  if (r) Object.assign(r, row);
+  render();
+  // keep edit row open
+  const editRow = document.getElementById(`edit-${rowKey}`);
+  if (editRow) editRow.classList.remove('hidden');
+  toast('Saved ✓');
+}
+
+function markDone(key, topic, saveFn) {
+  const todayStr = today();
+  const statusEl = document.getElementById(`f-status-${key}`);
+  const fdEl     = document.getElementById(`f-fd-${key}`);
+  const rsEl     = document.getElementById(`f-rs-${key}`);
+  const nrEl     = document.getElementById(`f-nr-${key}`);
+  if (statusEl) statusEl.value = 'done';
+  if (fdEl && !fdEl.value) fdEl.value = todayStr;
+  if (rsEl) rsEl.value = '1';
+  if (nrEl) nrEl.value = addDays(todayStr, STAGE_DAYS[1]);
+  if (saveFn === 'saveModuleRow') saveModuleRow(key, topic);
+  else if (saveFn === 'saveDsaRow') saveDsaRow(key, topic);
+}
+
+async function quickReview(topic, clean) {
+  const r = state.tracker.find(r => r.Topic === topic);
+  if (!r) return;
+  const todayStr = today();
+  const newStage = clean ? Math.min(parseInt(r.ReviewStage || 0) + 1, 6) : 1;
+  const newNext  = addDays(todayStr, STAGE_DAYS[newStage]);
+  const updated  = { ...r, ReviewStage: String(newStage), NextReview: newNext };
+  await fetch('/api/save-row', {
+    method: 'POST',
+    headers: {'Content-Type':'application/json'},
+    body: JSON.stringify(updated)
+  });
+  Object.assign(r, updated);
+  render();
+  toast(clean ? `Stage → ${newStage} · Next: ${newNext}` : `Reset to stage 1 · Next: ${newNext}`);
+}
+
+// ── Toast ────────────────────────────────────────────────────────────────────
+let _toastTimer;
+function toast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(_toastTimer);
+  _toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+}
+
+load();
+</script>
+</body>
+</html>

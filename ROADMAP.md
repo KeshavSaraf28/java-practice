@@ -15,11 +15,11 @@ Legend: 🟦 concept drills live in `core-java/` · 🟥 practice lives in `dsa/
 ## PHASE A — Core + Modern Java fluency + DSA  *(main focus)*
 
 ### Module 0 — Setup & toolchain  🟦
-- [ ] Confirm `sdk env` gives Java 21 in the repo; system terminal stays Java 8 (see README §0)
-- [ ] Run a file: `./tools/run.sh core-java/01-basics/Fibonacci.java`
-- [ ] Run the DSA tests: `cd dsa && JAVA_HOME=$HOME/.sdkman/candidates/java/21.0.11-tem mvn test`
-- [ ] Skim the JVM model: source `.java` → `javac` → **bytecode** `.class` → JVM (JIT). No linker, no headers.
-- [ ] Understand `classpath`, packages = folders, `public class` per file (for normal compilation).
+- [x] Confirm `sdk env` gives Java 21 in the repo; system terminal stays Java 8 (see README §0)
+- [x] Run a file: `./tools/run.sh core-java/01-basics/Fibonacci.java`
+- [x] Run the DSA tests: `cd dsa && JAVA_HOME=$HOME/.sdkman/candidates/java/21.0.11-tem mvn test`
+- [x] Skim the JVM model: source `.java` → `javac` → **bytecode** `.class` → JVM (JIT). No linker, no headers.
+- [x] Understand `classpath`, packages = folders, `public class` per file (for normal compilation).
 
 ### Module 1 — Types & basic syntax  🟦 `core-java/01-basics`
 > C++ contrasts: no `unsigned`; fixed sizes everywhere; `char` is 16-bit UTF-16; `String` is immutable; arrays know their `.length`.
