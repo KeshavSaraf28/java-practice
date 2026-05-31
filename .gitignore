@@ -1,0 +1,27 @@
+# --- Java build artifacts ---
+*.class
+
+# --- Maven ---
+target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+release.properties
+
+# --- IDEs / editors ---
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+*.swp
+
+# --- OS noise ---
+.DS_Store
+Thumbs.db
+
+# --- Logs ---
+*.log
+
+# NOTE: .sdkmanrc is intentionally tracked (it pins this repo to Java 21).
